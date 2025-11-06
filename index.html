@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dynaudio × Goertek — Strategic Alignment</title>
+  <style>
+    :root{
+      --bg:#0b0b0c; --fg:#f5f6f7; --muted:#a7a9ad; --accent:#e3e5e8;
+      --grid: min(1200px, 92vw);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";transform:translateZ(0);-webkit-transform:translateZ(0);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    .deck{height:100%;width:100%;overflow:hidden;position:relative;cursor:pointer;transform:translateZ(0);-webkit-transform:translateZ(0)}
+    .slide{height:100%;width:100%;display:grid;grid-template-rows:1fr auto;place-items:center;padding:6vh 6vw;position:absolute;inset:0;opacity:0;transform:translate3d(0,6%,0);transition:opacity .5s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform .5s cubic-bezier(0.25, 0.46, 0.45, 0.94);will-change:opacity,transform;contain:layout style paint;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+    .slide.active{opacity:1;transform:translate3d(0,0,0);z-index:2}
+    .slide.exit-up{transform:translate3d(0,-6%,0);opacity:0}
+    .wrap{width:var(--grid);max-width:100%}
+    h1,h2{letter-spacing:.4px;margin:.2em 0 .2em}
+    h1{font-size:clamp(34px,5vw,58px);font-weight:700}
+    h2{font-size:clamp(26px,3.4vw,36px);font-weight:650;color:var(--accent)}
+    p{color:var(--fg);opacity:.9;font-size:clamp(16px,1.7vw,19px);margin:.6em 0}
+    .muted{color:var(--muted)}
+    .grid{display:grid;gap:18px}
+    .cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:900px){.cols-2{grid-template-columns:1fr}}
+    .card{border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px 22px;background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));transform:translateZ(0);-webkit-transform:translateZ(0)}
+    .bullets{margin:10px 0 0 0;padding:0 0 0 18px}
+    .bullets li{margin:.4em 0}
+
+
+
+    .chrome{position:absolute;inset:auto 0 0 0;display:flex;align-items:center;justify-content:center;padding:10px 14px;gap:14px;pointer-events:none;z-index:10}
+    .dots{display:flex;gap:8px;pointer-events:auto}
+    .dot{height:8px;width:8px;border-radius:10px;background:#3a3b3e;transition:all .3s cubic-bezier(0.25, 0.46, 0.45, 0.94);cursor:pointer;transform:translateZ(0);-webkit-transform:translateZ(0);will-change:width,background}
+    .dot.active{background:#d9dbde;width:28px}
+    .nav{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 10px;pointer-events:none}
+    .btn{pointer-events:auto;height:44px;width:44px;border-radius:999px;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;background:rgba(255,255,255,.02);cursor:pointer;user-select:none;z-index:10}
+    .btn:hover{background:rgba(255,255,255,.06)}
+    .kbd{position:absolute;right:16px;bottom:58px;font-size:12px;color:var(--muted)}
+    .badge{font-size:12px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
+
+
+
+    .hero{margin-top:6vh}
+    .hero h1{line-height:1.1}
+    .hero p{max-width:740px}
+
+
+
+    .brandline{margin-top:24px;display:flex;gap:18px;align-items:center;color:var(--muted)}
+    .brandchip{padding:6px 10px;border:1px solid rgba(255,255,255,.12);border-radius:999px}
+
+
+
+    .kv{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:radial-gradient(1200px 500px at 20% 0%, rgba(255,255,255,.06), rgba(0,0,0,.0));min-height:180px}
+
+
+
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .cta{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 14px;cursor:default}
+
+
+
+    .table{width:100%;border-collapse:separate;border-spacing:0 10px}
+    .table td{padding:10px 12px;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+    .table tr td:first-child{border-left:1px solid rgba(255,255,255,.1);border-radius:10px 0 0 10px}
+    .table tr td:last-child{border-right:1px solid rgba(255,255,255,.1);border-radius:0 10px 10px 0}
+
+
+
+    .notice{font-size:13px;color:var(--muted);margin-top:14px}
+    .small{font-size:14px}
+
+
+
+    /* print-friendly */
+    @media print{.nav,.chrome,.kbd{display:none}.slide{position:relative;page-break-after:always;opacity:1;transform:none}}
+
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+
+    <!-- 1. Opening -->
+    <section class="slide active" data-title="Opening">
+      <div class="wrap hero">
+        <div class="badge">Strategic Alignment • 教育 × 声学 × XR × AI Agent</div>
+        <h1>Dynaudio × Goertek<br/>面向下一代沉浸式学习的<br/>"声学驱动 AI 教学体验"</h1>
+        <p class="muted">一句话：用 <strong>AI Agent</strong> 将"声音 × 空间 × 交互"编织为高保真的学习体验；以 <strong>XR</strong> 为承载，以 <strong>品牌美学与工程可落地</strong> 为准绳。</p>
+        <div class="brandline">
+          <span class="brandchip">高端·极简·可落地</span>
+          <span class="brandchip">Made in Denmark 精神 × 中国智造</span>
+          <span class="brandchip">教育真实场景验证</span>
+        </div>
+        <div class="kv" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 2. Problem -->
+    <section class="slide" data-title="Problem">
+      <div class="wrap">
+        <h2>痛点：内容"会讲"，但很难"被记住与被行动"</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>传统教学/视频</h3>
+            <ul class="bullets">
+              <li>被动观看，难以个性化</li>
+              <li>数字事实难以形成"体感记忆"</li>
+              <li>从理解到实践存在高摩擦</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>当前 AI 应用的不足</h3>
+            <ul class="bullets">
+              <li>缺少空间化、声学化的沉浸体验</li>
+              <li>上下文连续性与可控性不强</li>
+              <li>难以与硬件/声学系统深度协同</li>
+            </ul>
+          </div>
+        </div>
+        <p class="notice">我们观察：当"声音品质、空间呈现与交互脚本"被统一设计时，学习的 <em>记忆率与行动转化</em> 明显上升。</p>
+      </div>
+    </section>
+
+    <!-- 3. Insight -->
+    <section class="slide" data-title="Insight">
+      <div class="wrap">
+        <h2>洞察：教育的下一步 = Agent 化 × 沉浸化 × 声学驱动</h2>
+        <div class="card">
+          <p>我们把"声音"视为可编排的教学媒介：
+            <strong>语音 × 音色 × 空间化渲染（HRTF/房间声）</strong> 与 XR 场景、任务脚本合一，
+            由 <strong>Pedagogical Agent</strong> 统一调度，形成高保真实时的"教—学—评—练"闭环。</p>
+        </div>
+        <div class="cta-row">
+          <div class="cta">更强的在场感与记忆锚点</div>
+          <div class="cta">可控与可评估的教学脚本</div>
+          <div class="cta">硬件—算法—场景的一体化设计</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Solution -->
+    <section class="slide" data-title="Solution">
+      <div class="wrap">
+        <h2>方案：XR × AI 教学 Agent（声学优先的系统结构）</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>系统结构（简）</h3>
+            <ul class="bullets small">
+              <li>感知层：语音/眼动/手势/场景状态</li>
+              <li>Agent 层：教学状态机 + 对话策略 + 任务分解</li>
+              <li>声学与呈现：空间音频、提示音、讲解音轨、降噪</li>
+              <li>XR 交互：任务看板、数据可视化、引导式操作</li>
+              <li>评测与数据：学习轨迹、行为指标、可导出报告</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>关键能力</h3>
+            <ul class="bullets">
+              <li>实时对话 + 场景联动的教学脚本</li>
+              <li>可迁移到 Dynaudio 声学体验与车载座舱</li>
+              <li>低时延与确定性管控（适配教育场景）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Scenarios / Demo -->
+    <section class="slide" data-title="Scenarios">
+      <div class="wrap">
+        <h2>场景示例：从"会听"到"会做"</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>医学教育（VR）</h3>
+            <ul class="bullets">
+              <li>Agent 讲解 + 数据可视化（风险率、时间线）</li>
+              <li>空间化提示音 → 操作步骤引导</li>
+              <li>学习报告与能力画像</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>K‑12 / 职业教育</h3>
+            <ul class="bullets">
+              <li>项目式学习：任务树与关卡式反馈</li>
+              <li>声景设计：专注/启发/复习的声学场景</li>
+              <li>跨端部署：教室、家庭、车载移动课堂</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Value & Moat -->
+    <section class="slide" data-title="Value">
+      <div class="wrap">
+        <h2>价值与壁垒</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>为什么现在</h3>
+            <ul class="bullets">
+              <li>AI 推进个性化与生成式脚本成熟</li>
+              <li>XR 与空间音频硬件生态成熟</li>
+              <li>教育对可评估与可控性的刚需增强</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>我们的优势</h3>
+            <ul class="bullets">
+              <li>真实教学场景的长期积累与原型</li>
+              <li>工程可落地：Unity XR / 对话引擎 / 报告链路</li>
+              <li>声学优先的体验设计方法论</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Why Goertek × Dynaudio -->
+    <section class="slide" data-title="Why G×D">
+      <div class="wrap">
+        <h2>Why Goertek × Dynaudio</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>协同基础</h3>
+            <ul class="bullets">
+              <li>品牌与美学：高端、极简、真实的声音</li>
+              <li>制造与供应链：从声学件到整机/座舱</li>
+              <li>研发与生态：丹麦声学 + 中国智造</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>可共建的差异化</h3>
+            <ul class="bullets">
+              <li>以声学为核心的教学体验标准</li>
+              <li>教育可评估数据栈（隐私合规）</li>
+              <li>跨场景迁移：教室—家庭—车载—XR</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Collaboration Tracks -->
+    <section class="slide" data-title="Tracks">
+      <div class="wrap">
+        <h2>三条合作切口（先小后大，可验证可扩展）</h2>
+        <table class="table small">
+          <tr>
+            <td style="width:30%"><strong>Track A：XR 医学教学 Demo</strong></td>
+            <td>联合定义 1 个可测场景（讲解 + 操作），<br/>输出：演示 Demo、学习报告样例、评估指标。</td>
+          </tr>
+          <tr>
+            <td><strong>Track B：声学体验标准化</strong></td>
+            <td>共研"教学用声学素材与渲染规范"，<br/>输出：音色库、空间化模板、场景化提示音集。</td>
+          </tr>
+          <tr>
+            <td><strong>Track C：车载学习舱 PoC</strong></td>
+            <td>以"碎片化高价值学习"为目标，验证车载对话教学与小任务训练，<br/>输出：PoC 与可控对话脚本。</td>
+          </tr>
+        </table>
+        <p class="notice">里程碑节奏建议：8–10 周完成 A；并行推进 B 的规范草案；择机启动 C 的可行性验证。</p>
+      </div>
+    </section>
+
+    <!-- 9. Roadmap -->
+    <section class="slide" data-title="Roadmap">
+      <div class="wrap">
+        <h2>里程碑（范例节奏）</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>M1 — 3 周</h3>
+            <ul class="bullets">
+              <li>联合选题与脚本定义</li>
+              <li>声学素材与渲染模板确定</li>
+              <li>XR 场景与交互线框</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>M2 — 5 周</h3>
+            <ul class="bullets">
+              <li>可运行 Demo（讲解 + 操作）</li>
+              <li>学习报告样例与指标面板</li>
+              <li>试点测试与迭代清单</li>
+            </ul>
+          </div>
+        </div>
+        <p class="notice">交付形式：可运行演示包 + 简洁评估报告；版权与数据合规按企业规范执行。</p>
+      </div>
+    </section>
+
+    <!-- 10. Closing -->
+    <section class="slide" data-title="Closing">
+      <div class="wrap">
+        <h2>Closing</h2>
+        <p>我们希望聆听您对"声学 × XR × AI 教学"的判断与期待。若方向契合，我们将以工程实证为核心，稳步推进。</p>
+        <div class="cta-row">
+          <div class="cta">感谢时间</div>
+          <div class="cta">期待共创</div>
+          <div class="cta">Ready for Demo</div>
+        </div>
+        <p class="muted small" style="margin-top:22px">提示：点击页面、按 ← → 或空格翻页；支持触控滑动；打印为 PDF 时自动分页。</p>
+      </div>
+    </section>
+
+    <!-- UI chrome -->
+    <div class="nav">
+      <div class="btn" id="prev" aria-label="上一页" title="上一页">&#8592;</div>
+      <div class="btn" id="next" aria-label="下一页" title="下一页">&#8594;</div>
+    </div>
+    <div class="chrome">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <div class="kbd">Keys: ← → / 空格；Shift+P 打印</div>
+  </div>
+
+  <script>
+    // Minimal slide deck controller with keyboard + touch support
+    const slides = [...document.querySelectorAll('.slide')];
+    const dots = document.getElementById('dots');
+    let i = 0;
+
+    function renderDots(){
+      dots.innerHTML = slides.map((_,idx)=>`<div class="dot ${idx===i?'active':''}" data-i="${idx}"></div>`).join('');
+      dots.querySelectorAll('.dot').forEach(d=>d.addEventListener('click',e=>go(+e.target.dataset.i)));
+    }
+
+    function go(n){
+      if(n===i) return;
+      const dir = n>i?1:-1;
+      const cur = slides[i];
+      const nxt = slides[n];
+      
+      // Use requestAnimationFrame for smooth transitions
+      requestAnimationFrame(()=>{
+        cur.classList.remove('active');
+        cur.classList.add(dir>0? 'exit-up':'exit-up');
+        nxt.classList.add('active');
+      });
+      
+      setTimeout(()=>{
+        requestAnimationFrame(()=>{
+          cur.classList.remove('exit-up');
+        });
+      }, 520);
+      
+      i=n;
+      renderDots();
+      history.replaceState({}, '', '#'+(n+1));
+      document.title = (n+1)+"/"+slides.length+" · "+(n<slides.length?slides[n].dataset.title||'Slide':'Slide')+" — Strategic Alignment";
+    }
+
+    function next(){ go(Math.min(i+1, slides.length-1)); }
+    function prev(){ go(Math.max(i-1, 0)); }
+
+    document.getElementById('next').onclick=next;
+    document.getElementById('prev').onclick=prev;
+
+    // mouse click to go next (excluding buttons and dots)
+    document.getElementById('deck').addEventListener('click',e=>{
+      const target = e.target;
+      // Don't trigger if clicking on nav buttons, dots, or interactive elements
+      if(target.closest('.btn') || target.closest('.dot') || target.closest('.dots') || target.closest('a') || target.closest('button')) return;
+      next();
+    });
+
+    window.addEventListener('keydown',e=>{
+      if(['ArrowRight','PageDown',' '].includes(e.key)) next();
+      if(['ArrowLeft','PageUp','Backspace'].includes(e.key)) prev();
+      if(e.shiftKey && (e.key==='P' || e.key==='p')) window.print();
+    });
+
+    // touch support
+    let touchX=null, touchY=null;
+    window.addEventListener('touchstart',e=>{const t=e.touches[0];touchX=t.clientX;touchY=t.clientY});
+    window.addEventListener('touchend',e=>{
+      if(touchX===null) return; const dx=(e.changedTouches[0].clientX - touchX);
+      if(Math.abs(dx)>40){ dx<0?next():prev(); }
+      touchX=null; touchY=null;
+    });
+
+    // deep-link support (#n)
+    const hash = location.hash.replace('#','');
+    if(hash){ const n = Math.max(1, Math.min(parseInt(hash,10), slides.length)) - 1; go(n); }
+    renderDots();
+  </script>
+</body>
+</html>
+
